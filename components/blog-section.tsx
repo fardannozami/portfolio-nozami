@@ -1,5 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
+import { SectionHeading } from "@/components/section-heading"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { ArrowRight, Calendar, Clock } from "lucide-react"
@@ -10,13 +11,14 @@ export async function BlogSection() {
   const posts = (await getAllBlogPostsFromBlob()).slice(0, 3)
 
   return (
-    <section className="py-20" id="blog">
+    <section className="py-24 bg-secondary/40" id="blog">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-12">
-          <div>
-            <p className="text-primary font-mono text-sm mb-2">Latest Articles</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-foreground">Blog</h2>
-          </div>
+        <SectionHeading
+          index="04"
+          eyebrow="Latest articles"
+          title="Writing"
+          description="Technical notes on backend engineering, Golang, Laravel, and databases."
+        >
           <Link
             href="/blog"
             className="hidden sm:flex items-center gap-2 text-primary hover:text-primary/80 transition-colors font-medium"
@@ -24,13 +26,13 @@ export async function BlogSection() {
             View all posts
             <ArrowRight className="h-4 w-4" />
           </Link>
-        </div>
+        </SectionHeading>
 
         {posts.length ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {posts.map((post) => (
               <Link key={post.slug} href={`/${post.slug}`}>
-                <Card className="h-full bg-card border-border hover:border-primary/50 transition-all hover:-translate-y-1 cursor-pointer group">
+                <Card className="h-full rounded-2xl bg-card border-border hover:border-primary/50 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/5 cursor-pointer group">
                   <CardContent className="p-6 flex flex-col h-full">
                     {post.image && (
                       <div className="relative mb-4 h-40 overflow-hidden rounded-lg border border-border/60 bg-muted">
@@ -51,7 +53,7 @@ export async function BlogSection() {
                         </Badge>
                       ))}
                     </div>
-                    <h3 className="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors line-clamp-2">
+                    <h3 className="font-display text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors line-clamp-2">
                       {post.title}
                     </h3>
                     <p className="text-muted-foreground text-sm mb-4 grow line-clamp-3">{post.excerpt}</p>

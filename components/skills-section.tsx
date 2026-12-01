@@ -1,78 +1,108 @@
-import { Card, CardContent } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
+import { SectionHeading } from "@/components/section-heading"
+import { Boxes, Code2, Database, Server } from "lucide-react"
 
 const skillCategories = [
   {
     title: "Languages & Frameworks",
-    icon: "⚡",
+    icon: Code2,
+    description: "Go is my daily driver; Laravel and Node.js when the product calls for them.",
     skills: [
+      { name: "Golang", level: "Expert" },
       { name: "Laravel", level: "Expert" },
-      { name: "Golang", level: "Advanced" },
-      { name: "Node.js", level: "Advanced" },
       { name: "PHP", level: "Expert" },
+      { name: "Node.js", level: "Advanced" },
+      { name: "Express.js", level: "Advanced" },
       { name: "JavaScript", level: "Advanced" },
     ],
   },
   {
     title: "Databases",
-    icon: "🗄️",
+    icon: Database,
+    description: "Schema design, query tuning, and caching for high-traffic workloads.",
     skills: [
       { name: "PostgreSQL", level: "Expert" },
       { name: "MySQL", level: "Expert" },
       { name: "Redis", level: "Advanced" },
+      { name: "SQLite", level: "Advanced" },
       { name: "MongoDB", level: "Intermediate" },
     ],
   },
   {
-    title: "DevOps & Tools",
-    icon: "🛠️",
+    title: "DevOps & Cloud",
+    icon: Server,
+    description: "Containerized deployments with automated pipelines from commit to production.",
     skills: [
       { name: "Docker", level: "Advanced" },
-      { name: "Git", level: "Expert" },
+      { name: "AWS EC2", level: "Advanced" },
+      { name: "GitHub Actions", level: "Advanced" },
       { name: "Linux", level: "Advanced" },
-      { name: "CI/CD", level: "Advanced" },
-      { name: "AWS", level: "Intermediate" },
+      { name: "Git", level: "Expert" },
     ],
   },
   {
     title: "Architecture",
-    icon: "🏗️",
+    icon: Boxes,
+    description: "Clean, well-versioned services designed to scale with the business.",
     skills: [
       { name: "REST API", level: "Expert" },
+      { name: "Concurrency", level: "Advanced" },
       { name: "Microservices", level: "Advanced" },
+      { name: "WhatsApp Bots", level: "Advanced" },
     ],
   },
 ]
 
-const levelColors: Record<string, string> = {
-  Expert: "bg-primary/20 text-primary border-primary/30",
-  Advanced: "bg-accent/20 text-accent border-accent/30",
-  Intermediate: "bg-muted text-muted-foreground border-border",
+const levelStyles: Record<string, string> = {
+  Expert: "border-primary/40 bg-primary/10 text-primary",
+  Advanced: "border-accent/40 bg-accent/10 text-accent",
+  Intermediate: "border-border bg-muted text-muted-foreground",
 }
 
 export function SkillsSection() {
   return (
-    <section className="py-20" id="skills">
+    <section className="py-24" id="skills">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-12">
-          <p className="text-primary font-mono text-sm mb-2">What I Work With</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground">Skills & Technologies</h2>
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {skillCategories.map((category) => (
-            <Card key={category.title} className="bg-card border-border hover:border-primary/50 transition-colors">
-              <CardContent className="p-6">
-                <div className="text-3xl mb-4">{category.icon}</div>
-                <h3 className="text-lg font-semibold text-foreground mb-4">{category.title}</h3>
+        <SectionHeading
+          index="01"
+          eyebrow="What I work with"
+          title="Skills & Technologies"
+          description="A backend-first toolkit for building APIs that stay fast, secure, and easy to maintain."
+        >
+          <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">
+            {Object.entries(levelStyles).map(([level, style]) => (
+              <span key={level} className="flex items-center gap-1.5">
+                <span className={`h-2.5 w-2.5 rounded-full border ${style}`} />
+                {level}
+              </span>
+            ))}
+          </div>
+        </SectionHeading>
+
+        <div className="grid sm:grid-cols-2 gap-6">
+          {skillCategories.map(({ title, icon: Icon, description, skills }) => (
+            <div
+              key={title}
+              className="group relative overflow-hidden rounded-2xl border border-border bg-card p-6 transition-all hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5"
+            >
+              <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-primary/10 blur-2xl transition-opacity opacity-0 group-hover:opacity-100" />
+              <div className="relative">
+                <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <h3 className="font-display text-lg font-semibold text-foreground">{title}</h3>
+                <p className="mt-1 mb-5 text-sm text-muted-foreground">{description}</p>
                 <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill) => (
-                    <Badge key={skill.name} variant="outline" className={`${levelColors[skill.level]} text-xs`}>
+                  {skills.map((skill) => (
+                    <span
+                      key={skill.name}
+                      className={`rounded-full border px-3 py-1 font-mono text-xs ${levelStyles[skill.level]}`}
+                    >
                       {skill.name}
-                    </Badge>
+                    </span>
                   ))}
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
           ))}
         </div>
       </div>

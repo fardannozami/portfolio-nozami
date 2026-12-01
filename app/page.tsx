@@ -35,10 +35,10 @@ export default function Home() {
     <main className="min-h-screen bg-background">
       <Navigation />
       <HeroSection />
-      <BlogSection />
       <SkillsSection />
       <ExperienceSection />
       <ProjectsSection />
+      <BlogSection />
       <ContactSection />
       <Footer />
     </main>

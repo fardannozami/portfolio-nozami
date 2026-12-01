@@ -1,10 +1,11 @@
-import { Badge } from "@/components/ui/badge"
-import { Card, CardContent } from "@/components/ui/card"
+import { SectionHeading } from "@/components/section-heading"
+import { Briefcase } from "lucide-react"
 
 const experiences = [
   {
     title: "Software Engineer (Backend)",
     company: "PT Digdaya Inovasi Gemilang",
+    current: true,
     period: "September 2023 — Present (Remote)",
     description:
       "Played a key role in developing and maintaining high-performance backend systems for production-grade web applications. Designed and built scalable services using Golang and PostgreSQL, optimized database performance, and ensured reliable deployments using Docker on AWS EC2. Implemented CI/CD pipelines with GitHub Actions to automate testing and deployment, improving delivery speed and system reliability.",
@@ -48,38 +49,51 @@ const experiences = [
   },
 ]
 
-
 export function ExperienceSection() {
   return (
-    <section className="py-20 bg-secondary/30" id="experience">
+    <section className="py-24 bg-secondary/40" id="experience">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-12">
-          <p className="text-primary font-mono text-sm mb-2">Where I&apos;ve Worked</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground">Experience</h2>
-        </div>
-        <div className="space-y-6">
-          {experiences.map((exp, index) => (
-            <Card key={index} className="bg-card border-border hover:border-primary/50 transition-colors">
-              <CardContent className="p-6">
+        <SectionHeading
+          index="02"
+          eyebrow="Where I've worked"
+          title="Experience"
+          description="Four years of remote backend work across Golang, Laravel, and Node.js teams."
+        />
+        <ol className="relative space-y-10 border-l border-border pl-8 sm:pl-10">
+          {experiences.map((exp) => (
+            <li key={exp.company} className="relative">
+              <span
+                className={`absolute -left-[calc(2rem+1px)] sm:-left-[calc(2.5rem+1px)] top-1 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full border ${
+                  exp.current
+                    ? "border-primary bg-primary text-primary-foreground shadow-lg shadow-primary/30"
+                    : "border-border bg-card text-muted-foreground"
+                }`}
+              >
+                <Briefcase className="h-4 w-4" />
+              </span>
+              <div className="rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/50">
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
                   <div>
-                    <h3 className="text-xl font-semibold text-foreground">{exp.title}</h3>
+                    <h3 className="font-display text-xl font-semibold text-foreground">{exp.title}</h3>
                     <p className="text-primary font-medium">{exp.company}</p>
                   </div>
-                  <span className="text-sm text-muted-foreground font-mono whitespace-nowrap">{exp.period}</span>
+                  <span className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-secondary/60 px-3 py-1 font-mono text-xs text-muted-foreground whitespace-nowrap">
+                    {exp.current && <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />}
+                    {exp.period}
+                  </span>
                 </div>
-                <p className="text-muted-foreground mb-4 leading-relaxed">{exp.description}</p>
+                <p className="text-muted-foreground mb-5 leading-relaxed">{exp.description}</p>
                 <div className="flex flex-wrap gap-2">
                   {exp.technologies.map((tech) => (
-                    <Badge key={tech} variant="secondary" className="text-xs font-mono">
+                    <span key={tech} className="rounded-md bg-secondary px-2.5 py-1 font-mono text-xs text-secondary-foreground">
                       {tech}
-                    </Badge>
+                    </span>
                   ))}
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   )

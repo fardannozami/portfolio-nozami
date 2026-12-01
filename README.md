@@ -76,11 +76,13 @@ app/
 components/
   ui/                     Komponen shadcn/ui
   *-section.tsx           Bagian-bagian halaman beranda
+  section-heading.tsx     Judul section bernomor yang dipakai bersama
 hooks/                    Hook utilitas
 lib/
   blog.ts                 Akses artikel dari Blob
   blog-data.ts            Query GraphQL Hashnode dan tipe BlogPost
   storage.ts              Baca/tulis posts.json di Vercel Blob
+  profile.ts              Data profil (nama, ringkasan, kontak, statistik) yang dipakai di beranda
 styles/                   Styling tambahan
 public/                   Gambar, ikon, dan aset statis
 ```
