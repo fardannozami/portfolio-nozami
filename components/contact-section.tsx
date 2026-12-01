@@ -4,7 +4,7 @@ import { Github, Globe, Linkedin, Mail, MapPin, Youtube } from "lucide-react"
 
 const channels = [
   { label: "Email", value: profile.email, href: `mailto:${profile.email}`, icon: Mail },
-  { label: "LinkedIn", value: "in/cah-bantul", href: profile.socials.linkedin, icon: Linkedin },
+  { label: "LinkedIn", value: "in/fardannozami", href: profile.socials.linkedin, icon: Linkedin },
   { label: "GitHub", value: "@fardannozami", href: profile.socials.github, icon: Github },
   { label: "YouTube", value: "@programmertelo", href: profile.socials.youtube, icon: Youtube },
 ]

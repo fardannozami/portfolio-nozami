@@ -12,7 +12,8 @@ const skillCategories = [
       { name: "PHP", level: "Expert" },
       { name: "Node.js", level: "Advanced" },
       { name: "Express.js", level: "Advanced" },
-      { name: "JavaScript", level: "Advanced" },
+      { name: "TypeScript", level: "Advanced" },
+      { name: "Python", level: "Intermediate" },
     ],
   },
   {
@@ -37,6 +38,7 @@ const skillCategories = [
       { name: "GitHub Actions", level: "Advanced" },
       { name: "Linux", level: "Advanced" },
       { name: "Git", level: "Expert" },
+      { name: "Grafana & Loki", level: "Intermediate" },
     ],
   },
   {
@@ -46,7 +48,9 @@ const skillCategories = [
     skills: [
       { name: "REST API", level: "Expert" },
       { name: "Concurrency", level: "Advanced" },
-      { name: "Microservices", level: "Advanced" },
+      { name: "Queues & Workers", level: "Advanced" },
+      { name: "State Machines", level: "Advanced" },
+      { name: "Offline-first Sync", level: "Advanced" },
       { name: "WhatsApp Bots", level: "Advanced" },
     ],
   },

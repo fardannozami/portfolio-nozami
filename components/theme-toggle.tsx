@@ -5,13 +5,16 @@ import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 import { Button } from "@/components/ui/button"
 
-export function ThemeToggle() {
-  const { theme, setTheme } = useTheme()
-  const [mounted, setMounted] = React.useState(false)
+const subscribeNoop = () => () => {}
 
-  React.useEffect(() => {
-    setMounted(true)
-  }, [])
+export function ThemeToggle() {
+  const { resolvedTheme, setTheme } = useTheme()
+  // false during SSR and hydration, true once rendered on the client
+  const mounted = React.useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  )
 
   if (!mounted) {
     return (
@@ -26,9 +29,9 @@ export function ThemeToggle() {
       variant="ghost"
       size="icon"
       className="rounded-full"
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >
-      {theme === "dark" ? <Sun className="h-5 w-5 text-primary" /> : <Moon className="h-5 w-5 text-primary" />}
+      {resolvedTheme === "dark" ? <Sun className="h-5 w-5 text-primary" /> : <Moon className="h-5 w-5 text-primary" />}
       <span className="sr-only">Toggle theme</span>
     </Button>
   )

@@ -11,13 +11,13 @@ export const profile = {
   availability: "Open to remote opportunities",
   socials: {
     github: "https://github.com/fardannozami",
-    linkedin: "https://www.linkedin.com/in/cah-bantul",
+    linkedin: "https://www.linkedin.com/in/fardannozami",
     youtube: "https://www.youtube.com/@programmertelo",
   },
   stats: [
     { value: "4+", label: "Years of experience" },
     { value: "15K+", label: "Active users served" },
     { value: "3", label: "Companies, fully remote" },
-    { value: "8+", label: "Projects shipped" },
+    { value: "10+", label: "Projects shipped" },
   ],
 }
