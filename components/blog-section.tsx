@@ -11,11 +11,9 @@ export async function BlogSection() {
   const posts = (await getAllBlogPostsFromBlob()).slice(0, 3)
 
   return (
-    <section className="py-24 bg-secondary/40" id="blog">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="bg-secondary py-24" id="blog">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          index="04"
-          eyebrow="Latest articles"
           title="Writing"
           description="Technical notes on backend engineering, Golang, Laravel, and databases."
         >
@@ -32,7 +30,7 @@ export async function BlogSection() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {posts.map((post) => (
               <Link key={post.slug} href={`/${post.slug}`}>
-                <Card className="h-full rounded-2xl bg-card border-border hover:border-primary/50 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/5 cursor-pointer group">
+                <Card className="h-full rounded-3xl border-transparent bg-card shadow-none transition-colors hover:border-primary group">
                   <CardContent className="p-6 flex flex-col h-full">
                     {post.image && (
                       <div className="relative mb-4 h-40 overflow-hidden rounded-lg border border-border/60 bg-muted">
@@ -53,7 +51,7 @@ export async function BlogSection() {
                         </Badge>
                       ))}
                     </div>
-                    <h3 className="font-display text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors line-clamp-2">
+                    <h3 className="font-display text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors line-clamp-2">
                       {post.title}
                     </h3>
                     <p className="text-muted-foreground text-sm mb-4 grow line-clamp-3">{post.excerpt}</p>

@@ -1,5 +1,4 @@
 import { SectionHeading } from "@/components/section-heading"
-import { Briefcase } from "lucide-react"
 
 const experiences = [
   {
@@ -51,45 +50,31 @@ const experiences = [
 
 export function ExperienceSection() {
   return (
-    <section className="py-24 bg-secondary/40" id="experience">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="bg-secondary py-24" id="experience">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          index="02"
-          eyebrow="Where I've worked"
           title="Experience"
           description="Four years of remote backend work across Golang, Laravel, and Node.js teams."
         />
-        <ol className="relative space-y-10 border-l border-border pl-8 sm:pl-10">
+        <ol>
           {experiences.map((exp) => (
-            <li key={exp.company} className="relative">
-              <span
-                className={`absolute -left-[calc(2rem+1px)] sm:-left-[calc(2.5rem+1px)] top-1 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full border ${
-                  exp.current
-                    ? "border-primary bg-primary text-primary-foreground shadow-lg shadow-primary/30"
-                    : "border-border bg-card text-muted-foreground"
-                }`}
-              >
-                <Briefcase className="h-4 w-4" />
-              </span>
-              <div className="rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/50">
-                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
-                  <div>
-                    <h3 className="font-display text-xl font-semibold text-foreground">{exp.title}</h3>
-                    <p className="text-primary font-medium">{exp.company}</p>
-                  </div>
-                  <span className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-secondary/60 px-3 py-1 font-mono text-xs text-muted-foreground whitespace-nowrap">
-                    {exp.current && <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />}
-                    {exp.period}
-                  </span>
-                </div>
-                <p className="text-muted-foreground mb-5 leading-relaxed">{exp.description}</p>
-                <div className="flex flex-wrap gap-2">
-                  {exp.technologies.map((tech) => (
-                    <span key={tech} className="rounded-md bg-secondary px-2.5 py-1 font-mono text-xs text-secondary-foreground">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+            <li
+              key={exp.company}
+              className="grid gap-x-12 gap-y-4 border-t border-foreground/15 py-10 last:pb-0 lg:grid-cols-[1fr_1.8fr]"
+            >
+              <div>
+                <h3 className="font-display text-2xl font-bold tracking-tight text-foreground">{exp.title}</h3>
+                <p className="mt-1 text-lg font-medium text-primary">{exp.company}</p>
+                <p className="mt-2 text-muted-foreground">{exp.period}</p>
+                {exp.current && (
+                  <p className="mt-3 inline-block rounded-full bg-accent px-3 py-1 text-sm font-semibold text-accent-foreground">
+                    Current role
+                  </p>
+                )}
+              </div>
+              <div>
+                <p className="max-w-[70ch] leading-relaxed text-muted-foreground">{exp.description}</p>
+                <p className="mt-4 text-sm font-medium text-foreground">{exp.technologies.join(", ")}</p>
               </div>
             </li>
           ))}

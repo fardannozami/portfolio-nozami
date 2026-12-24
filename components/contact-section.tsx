@@ -11,70 +11,58 @@ const channels = [
 
 export function ContactSection() {
   return (
-    <section className="py-24" id="contact">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-border bg-card px-6 py-14 sm:px-12">
-          <div className="absolute inset-0 bg-grid mask-[radial-gradient(ellipse_at_top,black_20%,transparent_70%)]" />
-          <div className="absolute -top-24 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-primary/25 blur-3xl" />
-
-          <div className="relative grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-            <div>
-              <p className="mb-3 flex items-center gap-3 font-mono text-sm text-primary">
-                <span>05</span>
-                <span className="h-px w-8 bg-primary/50" />
-                <span>Get in touch</span>
-              </p>
-              <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-foreground mb-5 text-balance">
-                Let&apos;s build something <span className="text-gradient">reliable</span> together.
-              </h2>
-              <p className="text-muted-foreground text-lg leading-relaxed mb-8 max-w-xl text-pretty">
-                I&apos;m open to remote backend roles and freelance projects — APIs, database tuning, or bots that
-                automate the boring parts. Whether you have a question or just want to say hi, my inbox is open.
-              </p>
-              <div className="flex flex-wrap items-center gap-4">
-                <Button asChild size="lg" className="rounded-full shadow-lg shadow-primary/25">
-                  <a href={`mailto:${profile.email}`}>
-                    <Mail className="h-4 w-4" />
-                    Send an email
-                  </a>
-                </Button>
-                <span className="flex items-center gap-4 text-sm text-muted-foreground">
-                  <span className="flex items-center gap-1.5">
-                    <MapPin className="h-4 w-4 text-primary" />
-                    {profile.location}
-                  </span>
-                  <a href={profile.website} className="flex items-center gap-1.5 hover:text-primary transition-colors">
-                    <Globe className="h-4 w-4 text-primary" />
-                    ajitama.dev
-                  </a>
-                </span>
-              </div>
-            </div>
-
-            <ul className="grid gap-3">
-              {channels.map(({ label, value, href, icon: Icon }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    target={href.startsWith("mailto:") ? undefined : "_blank"}
-                    rel="noopener noreferrer"
-                    className="group flex items-center gap-4 rounded-xl border border-border bg-background/60 p-4 backdrop-blur transition-colors hover:border-primary/50"
-                  >
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-xs text-muted-foreground">{label}</span>
-                      <span className="block truncate font-medium text-foreground group-hover:text-primary transition-colors">
-                        {value}
-                      </span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+    <section className="bg-accent py-24 text-accent-foreground" id="contact">
+      <div className="mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:px-8">
+        <div>
+          <h2 className="font-display text-4xl font-bold leading-[1.05] tracking-tight text-balance sm:text-6xl">
+            Let&apos;s build something reliable together.
+          </h2>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty">
+            I&apos;m open to remote backend roles and freelance projects — APIs, database tuning, or bots that automate
+            the boring parts. Whether you have a question or just want to say hi, my inbox is open.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Button
+              asChild
+              size="lg"
+              className="h-12 rounded-full bg-accent-foreground px-6 text-base font-semibold text-white hover:bg-accent-foreground/85"
+            >
+              <a href={`mailto:${profile.email}`}>
+                <Mail className="h-4 w-4" />
+                Send an email
+              </a>
+            </Button>
+            <span className="flex items-center gap-1.5">
+              <MapPin className="h-4 w-4" />
+              {profile.location}
+            </span>
+            <a href={profile.website} className="flex items-center gap-1.5 underline-offset-4 hover:underline">
+              <Globe className="h-4 w-4" />
+              ajitama.dev
+            </a>
           </div>
         </div>
+
+        <ul>
+          {channels.map(({ label, value, href, icon: Icon }) => (
+            <li key={label} className="border-b border-accent-foreground/25">
+              <a
+                href={href}
+                target={href.startsWith("mailto:") ? undefined : "_blank"}
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 py-5"
+              >
+                <Icon className="h-6 w-6 shrink-0" />
+                <span className="min-w-0">
+                  <span className="block text-sm">{label}</span>
+                  <span className="block truncate text-lg font-semibold underline-offset-4 group-hover:underline">
+                    {value}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

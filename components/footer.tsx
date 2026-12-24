@@ -14,8 +14,8 @@ export function Footer() {
   const currentYear = new Date().getUTCFullYear()
 
   return (
-    <footer className="border-t border-border py-10">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer className="bg-background py-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
           <Link href="/" className="flex items-center gap-2 font-display font-bold text-foreground">
             <Image src="/ajitama.png" alt="" width={32} height={32} className="h-8 w-8" />

@@ -57,55 +57,47 @@ const skillCategories = [
 ]
 
 const levelStyles: Record<string, string> = {
-  Expert: "border-primary/40 bg-primary/10 text-primary",
-  Advanced: "border-accent/40 bg-accent/10 text-accent",
-  Intermediate: "border-border bg-muted text-muted-foreground",
+  Expert: "border-primary bg-primary text-primary-foreground",
+  Advanced: "border-primary text-foreground",
+  Intermediate: "border-dashed border-muted-foreground/60 text-muted-foreground",
 }
 
 export function SkillsSection() {
   return (
     <section className="py-24" id="skills">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          index="01"
-          eyebrow="What I work with"
-          title="Skills & Technologies"
+          title="Skills"
           description="A backend-first toolkit for building APIs that stay fast, secure, and easy to maintain."
         >
-          <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">
+          <div className="flex flex-wrap gap-2 text-sm">
             {Object.entries(levelStyles).map(([level, style]) => (
-              <span key={level} className="flex items-center gap-1.5">
-                <span className={`h-2.5 w-2.5 rounded-full border ${style}`} />
+              <span key={level} className={`rounded-full border px-3 py-1 ${style}`}>
                 {level}
               </span>
             ))}
           </div>
         </SectionHeading>
 
-        <div className="grid sm:grid-cols-2 gap-6">
+        <div className="grid gap-x-12 gap-y-12 md:grid-cols-2">
           {skillCategories.map(({ title, icon: Icon, description, skills }) => (
-            <div
-              key={title}
-              className="group relative overflow-hidden rounded-2xl border border-border bg-card p-6 transition-all hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5"
-            >
-              <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-primary/10 blur-2xl transition-opacity opacity-0 group-hover:opacity-100" />
-              <div className="relative">
-                <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <h3 className="font-display text-lg font-semibold text-foreground">{title}</h3>
-                <p className="mt-1 mb-5 text-sm text-muted-foreground">{description}</p>
-                <div className="flex flex-wrap gap-2">
-                  {skills.map((skill) => (
-                    <span
-                      key={skill.name}
-                      className={`rounded-full border px-3 py-1 font-mono text-xs ${levelStyles[skill.level]}`}
-                    >
-                      {skill.name}
-                    </span>
-                  ))}
-                </div>
-              </div>
+            <div key={title}>
+              <h3 className="flex items-center gap-3 font-display text-2xl font-bold text-foreground">
+                <Icon className="h-6 w-6 text-primary" />
+                {title}
+              </h3>
+              <p className="mb-5 mt-2 text-muted-foreground">{description}</p>
+              <ul className="flex flex-wrap gap-2">
+                {skills.map((skill) => (
+                  <li
+                    key={skill.name}
+                    className={`rounded-full border px-4 py-1.5 font-medium ${levelStyles[skill.level]}`}
+                  >
+                    {skill.name}
+                    <span className="sr-only"> ({skill.level})</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>

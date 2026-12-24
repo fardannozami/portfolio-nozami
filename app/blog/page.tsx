@@ -102,7 +102,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
 
           {/* Cards */}
           {posts.length ? (
-            <div className="space-y-6">
+            <div className="flex flex-col gap-6">
               {pagedPosts.map((post) => (
                 <Link key={post.slug} href={`/${post.slug}`}>
                   <Card className="bg-card border-border hover:border-primary/50 transition-all hover:-translate-y-0.5 cursor-pointer group">

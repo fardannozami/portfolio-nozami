@@ -2,42 +2,26 @@
 
 import { Button } from "@/components/ui/button"
 import { profile } from "@/lib/profile"
-import { cn } from "@/lib/utils"
 import { Menu, X } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { ThemeToggle } from "./theme-toggle"
 
 const navItems = [
   { name: "About", href: "/#about" },
-  { name: "Skills", href: "/#skills" },
-  { name: "Experience", href: "/#experience" },
   { name: "Projects", href: "/#projects" },
+  { name: "Experience", href: "/#experience" },
+  { name: "Skills", href: "/#skills" },
   { name: "Blog", href: "/blog" },
 ]
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
-    onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [])
 
   return (
-    <nav
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        scrolled || isOpen
-          ? "bg-background/80 backdrop-blur-lg border-b border-border"
-          : "bg-transparent border-b border-transparent",
-      )}
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-2 font-display text-lg font-bold text-foreground">
             <Image src="/ajitama.png" alt="" width={36} height={36} className="h-9 w-9" priority />
