@@ -2,21 +2,10 @@
 
 import { useState } from "react"
 import { Check, Copy } from "lucide-react"
-import { Button } from "@/components/ui/button"
 
 interface CodeBlockProps {
   code: string
   language: string
-}
-
-const languageColors: Record<string, string> = {
-  php: "text-purple-400",
-  go: "text-cyan-400",
-  sql: "text-yellow-400",
-  bash: "text-green-400",
-  javascript: "text-yellow-300",
-  typescript: "text-blue-400",
-  ini: "text-orange-400",
 }
 
 // Simple syntax highlighting
@@ -155,12 +144,12 @@ function highlightCode(code: string, language: string): string {
 
   // Capture comments first so we don't highlight inside them
   highlighted = highlighted.replace(/(\/\/.*$|\/\*[\s\S]*?\*\/|#.*$|--.*$)/gm, (match) =>
-    addPlaceholder(`<span class="text-slate-400">${match}</span>`),
+    addPlaceholder(`<span class="text-[#918f9a]">${match}</span>`),
   )
 
   // Capture strings separately to keep other rules out of them
   highlighted = highlighted.replace(/(["'`])(?:(?=(\\?))\2.)*?\1/g, (match) =>
-    addPlaceholder(`<span class="text-green-400">${match}</span>`),
+    addPlaceholder(`<span class="text-[#a5d6b4]">${match}</span>`),
   )
 
   // Highlight keywords
@@ -168,18 +157,18 @@ function highlightCode(code: string, language: string): string {
     const keywordPattern = langKeywords.map((keyword) => keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")
     const regex = new RegExp(`\\b(${keywordPattern})\\b`, "gi")
     highlighted = highlighted.replace(regex, (match) =>
-      addPlaceholder(`<span class="text-sky-300 font-semibold">${match}</span>`),
+      addPlaceholder(`<span class="text-[#d0b4f5]">${match}</span>`),
     )
   }
 
   // Highlight numbers
   highlighted = highlighted.replace(/\b(\d+)\b/g, (match) =>
-    addPlaceholder(`<span class="text-orange-400">${match}</span>`),
+    addPlaceholder(`<span class="text-[#f0c08a]">${match}</span>`),
   )
 
   // Highlight function calls
   highlighted = highlighted.replace(/\b([a-zA-Z_][a-zA-Z0-9_]*)\s*\(/g, (_match, func) =>
-    addPlaceholder(`<span class="text-yellow-300">${func}</span>(`),
+    addPlaceholder(`<span class="text-[#a9c7f7]">${func}</span>(`),
   )
 
   // Restore captured segments
@@ -194,38 +183,33 @@ export function CodeBlock({ code, language }: CodeBlockProps) {
   const [copied, setCopied] = useState(false)
 
   const copyToClipboard = async () => {
-    await navigator.clipboard.writeText(code)
     setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
+    try {
+      await navigator.clipboard.writeText(code)
+      setTimeout(() => setCopied(false), 1500)
+    } catch {
+      setCopied(false)
+    }
   }
 
   const highlighted = highlightCode(code, language)
 
+  // Dark in both themes: the syntax colours are tuned for one ground.
   return (
-    <div className="relative group my-4 rounded-lg overflow-hidden border border-slate-800 bg-[#0c1220] text-slate-100">
-      <div className="flex items-center justify-between px-4 py-2 bg-[#0f172a] border-b border-slate-800">
-        <span className={`text-xs font-mono ${languageColors[language] || "text-slate-300"}`}>{language}</span>
-        <Button
-          variant="ghost"
-          size="sm"
+    <div className="my-6 overflow-hidden rounded-lg bg-[#1a191b] text-[#eeeef0] shadow-[0_0_0_0.5px_#3c393f]">
+      <div className="flex h-11 items-center justify-between pl-4 pr-1.5">
+        <span className="font-mono text-[13px] text-[#918f9a]">{language}</span>
+        <button
+          type="button"
           onClick={copyToClipboard}
-          className="h-7 px-2 text-xs gap-1.5 opacity-80 hover:opacity-100 focus-visible:opacity-100 transition-opacity text-slate-100 hover:text-slate-100 hover:bg-white/10"
+          className="btn h-8! gap-1.5 px-2.5! text-[13px] text-[#b5b2bc] hover:bg-[#2b292d] hover:text-[#eeeef0] pointer-coarse:h-11!"
         >
-          {copied ? (
-            <>
-              <Check className="h-3.5 w-3.5 text-green-500" />
-              <span className="text-green-500">Copied!</span>
-            </>
-          ) : (
-            <>
-              <Copy className="h-3.5 w-3.5" />
-              <span>Copy</span>
-            </>
-          )}
-        </Button>
+          {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+          {copied ? "Copied" : "Copy"}
+        </button>
       </div>
-      <pre className="p-4 overflow-x-auto text-sm bg-transparent text-slate-100">
-        <code className="font-mono text-slate-100" dangerouslySetInnerHTML={{ __html: highlighted }} />
+      <pre className="overflow-x-auto px-4 pb-4 pt-1 text-[13px] leading-5">
+        <code className="font-mono" dangerouslySetInnerHTML={{ __html: highlighted }} />
       </pre>
     </div>
   )

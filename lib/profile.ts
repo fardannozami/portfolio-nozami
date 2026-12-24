@@ -2,9 +2,8 @@ export const profile = {
   name: "Fardan Nozami Ajitama",
   shortName: "Ajitama",
   role: "Backend Engineer",
-  tagline: "Golang · Node.js · Laravel · PostgreSQL · Docker",
   summary:
-    "Backend Engineer with 4+ years of experience specializing in Golang. I build scalable REST APIs, optimize PostgreSQL/MySQL databases, and keep production systems serving 15,000+ active users fast and reliable.",
+    "I build REST APIs in Go, tune PostgreSQL and MySQL, and keep production systems fast for 15,000+ active users. 4+ years in, all of it remote.",
   location: "Indonesia",
   email: "fardan.nozami@gmail.com",
   website: "https://ajitama.dev",
@@ -14,10 +13,4 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/fardannozami",
     youtube: "https://www.youtube.com/@programmertelo",
   },
-  stats: [
-    { value: "4+", label: "Years of experience" },
-    { value: "15K+", label: "Active users served" },
-    { value: "3", label: "Companies, fully remote" },
-    { value: "15+", label: "Projects shipped" },
-  ],
 }

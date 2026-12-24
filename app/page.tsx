@@ -9,7 +9,7 @@ import { ContactSection } from "@/components/contact-section"
 import { Footer } from "@/components/footer"
 
 export const metadata: Metadata = {
-  title: "Beranda",
+  title: "Fardan Nozami Ajitama | Backend Engineer",
   description:
     "Portfolio Fardan Nozami Ajitama, Backend Developer yang berfokus pada API yang scalable, database yang efisien, dan arsitektur server-side yang aman.",
   openGraph: {
@@ -32,15 +32,17 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background">
+    <>
       <Navigation />
-      <HeroSection />
-      <ProjectsSection />
-      <ExperienceSection />
-      <SkillsSection />
-      <BlogSection />
-      <ContactSection />
+      <main>
+        <HeroSection />
+        <ProjectsSection />
+        <ExperienceSection />
+        <SkillsSection />
+        <BlogSection />
+        <ContactSection />
+      </main>
       <Footer />
-    </main>
+    </>
   )
 }

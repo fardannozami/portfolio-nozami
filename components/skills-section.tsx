@@ -1,11 +1,8 @@
 import { SectionHeading } from "@/components/section-heading"
-import { Boxes, Code2, Database, Server } from "lucide-react"
 
 const skillCategories = [
   {
     title: "Languages & Frameworks",
-    icon: Code2,
-    description: "Go is my daily driver; Laravel and Node.js when the product calls for them.",
     skills: [
       { name: "Golang", level: "Expert" },
       { name: "Laravel", level: "Expert" },
@@ -18,8 +15,6 @@ const skillCategories = [
   },
   {
     title: "Databases",
-    icon: Database,
-    description: "Schema design, query tuning, and caching for high-traffic workloads.",
     skills: [
       { name: "PostgreSQL", level: "Expert" },
       { name: "MySQL", level: "Expert" },
@@ -30,8 +25,6 @@ const skillCategories = [
   },
   {
     title: "DevOps & Cloud",
-    icon: Server,
-    description: "Containerized deployments with automated pipelines from commit to production.",
     skills: [
       { name: "Docker", level: "Advanced" },
       { name: "AWS EC2", level: "Advanced" },
@@ -43,8 +36,6 @@ const skillCategories = [
   },
   {
     title: "Architecture",
-    icon: Boxes,
-    description: "Clean, well-versioned services designed to scale with the business.",
     skills: [
       { name: "REST API", level: "Expert" },
       { name: "Concurrency", level: "Advanced" },
@@ -56,51 +47,46 @@ const skillCategories = [
   },
 ]
 
-const levelStyles: Record<string, string> = {
-  Expert: "border-primary bg-primary text-primary-foreground",
-  Advanced: "border-primary text-foreground",
-  Intermediate: "border-dashed border-muted-foreground/60 text-muted-foreground",
-}
+const levels = ["Expert", "Advanced", "Intermediate"]
 
 export function SkillsSection() {
   return (
-    <section className="py-24" id="skills">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          title="Skills"
-          description="A backend-first toolkit for building APIs that stay fast, secure, and easy to maintain."
-        >
-          <div className="flex flex-wrap gap-2 text-sm">
-            {Object.entries(levelStyles).map(([level, style]) => (
-              <span key={level} className={`rounded-full border px-3 py-1 ${style}`}>
-                {level}
-              </span>
-            ))}
-          </div>
-        </SectionHeading>
+    <section className="page py-12 md:py-14" id="skills">
+      <SectionHeading title="Skills" description="Go is my daily driver. Laravel and Node.js when the product calls for them." />
 
-        <div className="grid gap-x-12 gap-y-12 md:grid-cols-2">
-          {skillCategories.map(({ title, icon: Icon, description, skills }) => (
-            <div key={title}>
-              <h3 className="flex items-center gap-3 font-display text-2xl font-bold text-foreground">
-                <Icon className="h-6 w-6 text-primary" />
-                {title}
-              </h3>
-              <p className="mb-5 mt-2 text-muted-foreground">{description}</p>
-              <ul className="flex flex-wrap gap-2">
-                {skills.map((skill) => (
-                  <li
-                    key={skill.name}
-                    className={`rounded-full border px-4 py-1.5 font-medium ${levelStyles[skill.level]}`}
-                  >
-                    {skill.name}
-                    <span className="sr-only"> ({skill.level})</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <div className="card-surface px-5 md:px-6">
+        <div aria-hidden className="hidden grid-cols-[1.1fr_1fr_1.3fr_1fr] gap-x-6 py-3 text-meta text-ink-10 md:grid">
+          <span />
+          {levels.map((level) => (
+            <span key={level}>{level}</span>
           ))}
         </div>
+        {skillCategories.map(({ title, skills }) => (
+          <div
+            key={title}
+            className="hairline-t grid gap-x-6 gap-y-3 py-5 max-md:nth-2:border-t-0 md:grid-cols-[1.1fr_1fr_1.3fr_1fr]"
+          >
+            <h3 className="max-md:text-title">{title}</h3>
+            {levels.map((level) => {
+              const names = skills.filter((skill) => skill.level === level).map((skill) => skill.name)
+
+              return (
+                <div key={level} className={`max-md:grid-cols-[112px_1fr] max-md:gap-x-4 ${names.length ? "max-md:grid" : "max-md:hidden"}`}>
+                  <p className="text-ink-10 md:sr-only">{level}</p>
+                  {names.length ? (
+                    <ul className="text-ink-11">
+                      {names.map((name) => (
+                        <li key={name}>{name}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <span className="text-ink-9">–</span>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        ))}
       </div>
     </section>
   )

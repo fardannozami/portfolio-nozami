@@ -1,64 +1,43 @@
-import { Button } from "@/components/ui/button"
+import { CopyEmail } from "@/components/copy-email"
 import { profile } from "@/lib/profile"
-import { Github, Globe, Linkedin, Mail, MapPin, Youtube } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 
 const channels = [
-  { label: "Email", value: profile.email, href: `mailto:${profile.email}`, icon: Mail },
-  { label: "LinkedIn", value: "in/fardannozami", href: profile.socials.linkedin, icon: Linkedin },
-  { label: "GitHub", value: "@fardannozami", href: profile.socials.github, icon: Github },
-  { label: "YouTube", value: "@programmertelo", href: profile.socials.youtube, icon: Youtube },
+  { label: "LinkedIn", value: "in/fardannozami", href: profile.socials.linkedin },
+  { label: "GitHub", value: "@fardannozami", href: profile.socials.github },
+  { label: "YouTube", value: "@programmertelo", href: profile.socials.youtube },
 ]
 
 export function ContactSection() {
   return (
-    <section className="bg-accent py-24 text-accent-foreground" id="contact">
-      <div className="mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:px-8">
-        <div>
-          <h2 className="font-display text-4xl font-bold leading-[1.05] tracking-tight text-balance sm:text-6xl">
-            Let&apos;s build something reliable together.
-          </h2>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty">
-            I&apos;m open to remote backend roles and freelance projects — APIs, database tuning, or bots that automate
-            the boring parts. Whether you have a question or just want to say hi, my inbox is open.
+    <section className="page pb-20 pt-12 md:pb-28 md:pt-16" id="contact">
+      <div className="card-surface grid gap-8 p-5 md:grid-cols-[1.2fr_1fr] md:gap-12 md:p-8">
+        <div className="flex flex-col">
+          <h2 className="text-section tracking-[-0.015em]">Contact</h2>
+          <p className="mt-1.5 max-w-[46ch] text-pretty text-ink-11">
+            I&apos;m open to remote backend roles and freelance projects: APIs, database tuning, or bots that automate the
+            boring parts.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Button
-              asChild
-              size="lg"
-              className="h-12 rounded-full bg-accent-foreground px-6 text-base font-semibold text-white hover:bg-accent-foreground/85"
-            >
-              <a href={`mailto:${profile.email}`}>
-                <Mail className="h-4 w-4" />
-                Send an email
-              </a>
-            </Button>
-            <span className="flex items-center gap-1.5">
-              <MapPin className="h-4 w-4" />
-              {profile.location}
-            </span>
-            <a href={profile.website} className="flex items-center gap-1.5 underline-offset-4 hover:underline">
-              <Globe className="h-4 w-4" />
-              ajitama.dev
+          <div className="mt-6 flex flex-col gap-1 md:mt-auto md:items-start md:pt-8">
+            <a href={`mailto:${profile.email}`} className="text-link flex min-h-11 items-center self-start text-title">
+              {profile.email}
             </a>
+            <CopyEmail email={profile.email} />
           </div>
         </div>
 
-        <ul>
-          {channels.map(({ label, value, href, icon: Icon }) => (
-            <li key={label} className="border-b border-accent-foreground/25">
+        <ul className="self-end">
+          {channels.map(({ label, value, href }) => (
+            <li key={label} className="hairline-t first:border-t-0">
               <a
                 href={href}
-                target={href.startsWith("mailto:") ? undefined : "_blank"}
+                target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-4 py-5"
+                className="group flex h-13 items-center gap-2 active:text-ink-10"
               >
-                <Icon className="h-6 w-6 shrink-0" />
-                <span className="min-w-0">
-                  <span className="block text-sm">{label}</span>
-                  <span className="block truncate text-lg font-semibold underline-offset-4 group-hover:underline">
-                    {value}
-                  </span>
-                </span>
+                <span className="text-ink-10">{label}</span>
+                <span className="ml-auto underline-offset-4 decoration-ink-8 group-hover:underline">{value}</span>
+                <ArrowUpRight className="size-3.5 text-ink-10" />
               </a>
             </li>
           ))}

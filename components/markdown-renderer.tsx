@@ -30,13 +30,13 @@ function formatInline(text: string) {
   let rendered = text.replace(/`([^`]+)`/g, (_match, code) => {
     const placeholder = `__CODE_PLACEHOLDER_${placeholders.length}__`
     placeholders.push(
-      `<code class="px-1.5 py-0.5 rounded bg-secondary text-primary font-mono text-sm">${code}</code>`,
+      `<code class="rounded bg-ink-3 px-1.5 py-0.5 font-mono text-[0.86em] text-ink-12 [overflow-wrap:anywhere]">${code}</code>`,
     )
     return placeholder
   })
 
   // Bold text wrapped with **...**
-  rendered = rendered.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+  rendered = rendered.replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-ink-12">$1</strong>')
 
   // Unescape ordered-list style markers like "2\." that may come from external sources
   rendered = rendered.replace(/(\d+)\\\./g, "$1.")
@@ -113,7 +113,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
         }
 
         parts.push(
-          <ul key={`${i}-ul`} className="pl-5 space-y-1 text-muted-foreground mb-4">
+          <ul key={`${i}-ul`} className="mb-5 space-y-1.5 pl-6 marker:text-ink-10">
             {items}
           </ul>,
         )
@@ -153,7 +153,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
         }
 
         parts.push(
-          <ol key={`${i}-ol`} start={startNumber} className="pl-5 space-y-1 text-muted-foreground mb-4">
+          <ol key={`${i}-ol`} start={startNumber} className="mb-5 space-y-1.5 pl-6 marker:text-ink-10">
             {items}
           </ol>,
         )
@@ -185,11 +185,11 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
 
             const cells = parseTableCells(rowLine)
             rows.push(
-              <tr key={`${currentIndex}-tr`} className="border-b border-border last:border-0">
+              <tr key={`${currentIndex}-tr`} className="hairline-t">
                 {cells.map((cell, cellIndex) => (
                   <td
                     key={`${currentIndex}-td-${cellIndex}`}
-                    className="py-2 pl-2 pr-4 align-top border-r border-border last:border-r-0"
+                    className="py-2.5 pr-6 align-top"
                     dangerouslySetInnerHTML={{ __html: formatInline(cell) }}
                   />
                 ))}
@@ -199,14 +199,14 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
           }
 
           parts.push(
-            <div key={`${i}-table`} className="overflow-x-auto mb-6">
-              <table className="min-w-full text-sm text-muted-foreground border-collapse border border-border">
+            <div key={`${i}-table`} className="hairline-t hairline-b mb-6 overflow-x-auto">
+              <table className="min-w-full border-collapse text-body leading-6 text-ink-11">
                 <thead>
-                  <tr className="border-b border-border">
+                  <tr>
                     {headerCells.map((cell, cellIndex) => (
                       <th
                         key={`${i}-th-${cellIndex}`}
-                        className="text-left font-semibold py-2 pl-2 pr-4 border-r border-border last:border-r-0"
+                        className="py-2.5 pr-6 text-left font-normal text-ink-12"
                         dangerouslySetInnerHTML={{ __html: formatInline(cell) }}
                       />
                     ))}
@@ -226,7 +226,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
         parts.push(
           <h1
             key={i}
-            className="text-3xl font-bold text-foreground mt-8 mb-4"
+            className="mb-3 mt-12 text-section tracking-[-0.015em]"
             dangerouslySetInnerHTML={{ __html: formatInline(line.replace("# ", "")) }}
           />,
         )
@@ -239,7 +239,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
         parts.push(
           <h2
             key={i}
-            className="text-2xl font-semibold text-foreground mt-8 mb-3"
+            className="mb-3 mt-12 text-section tracking-[-0.015em]"
             dangerouslySetInnerHTML={{ __html: formatInline(line.replace("## ", "")) }}
           />,
         )
@@ -252,7 +252,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
         parts.push(
           <h3
             key={i}
-            className="text-xl font-semibold text-foreground mt-6 mb-2"
+            className="mb-2 mt-8 text-[19px] leading-7"
             dangerouslySetInnerHTML={{ __html: formatInline(line.replace("### ", "")) }}
           />,
         )
@@ -265,7 +265,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
         parts.push(
           <p
             key={i}
-            className="text-muted-foreground leading-relaxed mb-4"
+            className="mb-5 text-pretty"
             dangerouslySetInnerHTML={{ __html: formatInline(line) }}
           />,
         )
@@ -277,5 +277,5 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     return parts
   }
 
-  return <div className="prose-custom">{renderContent()}</div>
+  return <div className="text-[17px] leading-7 text-ink-11 [&_:is(h1,h2,h3)]:text-ink-12">{renderContent()}</div>
 }
