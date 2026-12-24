@@ -1,7 +1,7 @@
 import Link from "next/link"
 
 import { PostRow } from "@/components/post-row"
-import type { BlogPost } from "@/lib/blog-data"
+import type { BlogPost } from "@/lib/blog"
 
 type SeriesSectionProps = {
   seriesName: string

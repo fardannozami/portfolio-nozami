@@ -1,10 +1,10 @@
 import { PostRow } from "@/components/post-row"
 import { SectionHeading } from "@/components/section-heading"
-import { getAllBlogPostsFromBlob } from "@/lib/blog"
+import { getAllBlogPosts } from "@/lib/blog"
 import Link from "next/link"
 
 export async function BlogSection() {
-  const posts = (await getAllBlogPostsFromBlob()).slice(0, 4)
+  const posts = (await getAllBlogPosts()).slice(0, 4)
 
   if (!posts.length) return null
 

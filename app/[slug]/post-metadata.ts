@@ -1,4 +1,4 @@
-import { getAllBlogPostsFromBlob, getBlogPostFromBlob } from "@/lib/blog"
+import { getAllBlogPosts, getBlogPost } from "@/lib/blog"
 import type { Metadata } from "next"
 
 import { resolveParams } from "./post-helpers"
@@ -7,14 +7,13 @@ import type { BlogPostPageProps } from "./types"
 const defaultOgImage = "/ajitama.png"
 
 export async function generateStaticParams() {
-  const posts = await getAllBlogPostsFromBlob()
+  const posts = await getAllBlogPosts()
   return posts.map((post) => ({ slug: post.slug }))
 }
 
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await resolveParams(params)
-  const normalizedSlug = slug?.startsWith("blog/") ? slug.replace(/^blog\//, "") : slug
-  const post = await getBlogPostFromBlob(normalizedSlug)
+  const post = await getBlogPost(slug)
 
   if (!post) {
     return {
@@ -41,12 +40,12 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     title: post.title,
     description: post.excerpt,
     alternates: {
-      canonical: `/${normalizedSlug}`,
+      canonical: `/${slug}`,
     },
     openGraph: {
       title: `${post.title} - ajitama.dev`,
       description: post.excerpt,
-      url: `/${normalizedSlug}`,
+      url: `/${slug}`,
       type: "article",
       siteName: "Fardan Nozami Ajitama",
       publishedTime: post.date,

@@ -1,4 +1,4 @@
-import type { BlogPost } from "@/lib/blog-data"
+import type { BlogPost } from "@/lib/blog"
 import { formatDate } from "@/lib/date"
 import Image from "next/image"
 import Link from "next/link"

@@ -1,32 +1,27 @@
 import { Footer } from "@/components/footer"
 import { MarkdownRenderer } from "@/components/markdown-renderer"
 import { Navigation } from "@/components/navigation"
-import { getAllBlogPostsFromBlob, getBlogPostFromBlob } from "@/lib/blog"
+import { getAllBlogPosts, getBlogPost } from "@/lib/blog"
 import { formatDate } from "@/lib/date"
 import { ArrowLeft } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
-import { notFound, redirect } from "next/navigation"
+import { notFound } from "next/navigation"
 
 import { getSeriesPosts, pickRandomPosts, resolveParams } from "./post-helpers"
 import { MoreArticlesSection, SeriesSection } from "./post-sections"
 import type { BlogPostPageProps } from "./types"
 
-export const revalidate = 3600
+// Articles ship with the build; unknown slugs are a 404.
+export const dynamicParams = false
 export { generateMetadata, generateStaticParams } from "./post-metadata"
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await resolveParams(params)
 
-  // Keep old /blog/:slug links working by redirecting to the new root-level path
-  if (slug?.startsWith("blog/")) {
-    const cleanSlug = slug.replace(/^blog\//, "")
-    redirect(`/${cleanSlug}`)
-  }
-
   const [post, allPosts] = await Promise.all([
-    getBlogPostFromBlob(slug),
-    getAllBlogPostsFromBlob(),
+    getBlogPost(slug),
+    getAllBlogPosts(),
   ])
 
   if (!post) {
@@ -78,7 +73,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <div className="mt-16">
           {hasSeries ? (
             <SeriesSection
-              seriesName={post.series?.name ?? "Article series"}
+              seriesName={post.series ?? "Article series"}
               currentSlug={post.slug}
               posts={seriesItems}
             />

@@ -1,4 +1,4 @@
-import type { BlogPost } from "@/lib/blog-data"
+import type { BlogPost } from "@/lib/blog"
 
 import type { BlogPostPageProps, BlogPostParams } from "./types"
 
@@ -10,23 +10,10 @@ export async function resolveParams(params: BlogPostPageProps["params"]): Promis
 }
 
 export function getSeriesPosts(current: BlogPost, otherPosts: BlogPost[]): BlogPost[] {
-  const currentSeries = current.series
-  if (!currentSeries) return []
+  if (!current.series) return []
 
-  const sameSeries = otherPosts.filter((post) => {
-    if (!post.series) return false
-    if (currentSeries.slug && post.series.slug) {
-      return post.series.slug === currentSeries.slug
-    }
-    return post.series.name === currentSeries.name
-  })
-
-  const uniquePosts = [...sameSeries, current].filter(
-    (post, index, arr) => arr.findIndex((item) => item.slug === post.slug) === index
-  )
-
-  return uniquePosts.sort(
-    (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
+  return [...otherPosts.filter((post) => post.series === current.series), current].sort((a, b) =>
+    a.date.localeCompare(b.date),
   )
 }
 

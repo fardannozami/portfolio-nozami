@@ -3,7 +3,7 @@ import Link from "next/link"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { PostRow } from "@/components/post-row"
-import { getAllBlogPostsFromBlob } from "@/lib/blog"
+import { getAllBlogPosts } from "@/lib/blog"
 
 interface BlogPageProps {
   searchParams?: {
@@ -50,7 +50,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
   /** ---------------------------
    * PAGINATION
    * --------------------------- */
-  const posts = await getAllBlogPostsFromBlob()
+  const posts = await getAllBlogPosts()
   const pageSize = 10
 
   const totalPages = Math.max(1, Math.ceil(posts.length / pageSize))
